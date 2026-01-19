@@ -1,0 +1,239 @@
+{
+  "agent_name": "Regulatory Mapping Agent",
+  "agent_id": "696da748e1e4c42b224b0097",
+  "agent_purpose": "analyzer",
+  "description": "Maps document sections to regulatory provisions with relevance scoring and mapping rationale",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "selected_framework": "string",
+      "mappings": [
+        {
+          "section_id": "string",
+          "section_header": "string",
+          "applicable_provisions": [
+            {
+              "provision_id": "string",
+              "provision_title": "string",
+              "framework": "string",
+              "relevance_score": "number",
+              "mapping_rationale": "string"
+            }
+          ],
+          "mapping_confidence": "number"
+        }
+      ],
+      "total_mappings": "number",
+      "unmapped_sections": [
+        "any"
+      ],
+      "framework_coverage": "number"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "selected_framework": "SEBI (Securities and Exchange Board of India) Listing Obligations and Disclosure Requirements (LODR) Regulations",
+      "mappings": [
+        {
+          "section_id": "Section 1",
+          "section_header": "Current Assets details",
+          "applicable_provisions": [
+            {
+              "provision_id": "SEBI-LODR-Sch-III-1A",
+              "provision_title": "Schedule III: Format of Balance Sheet \u2013 Current Assets Disclosure",
+              "framework": "SEBI",
+              "relevance_score": 0.95,
+              "mapping_rationale": "SEBI LODR Schedule III prescribes the disclosure of the nature and amounts of current assets, including inventories, trade receivables, cash and cash equivalents, and other current assets. The regulation specifies detailed sub-classifications and mandates their presentation in the financial statements."
+            },
+            {
+              "provision_id": "SEBI-LODR-Reg-33(3)(d)",
+              "provision_title": "Regulation 33(3)(d): Disclosure of Assets and Liabilities",
+              "framework": "SEBI",
+              "relevance_score": 0.85,
+              "mapping_rationale": "Regulation 33 requires listed companies to disclose details of assets and liabilities, including current assets, as part of quarterly and annual financial results."
+            }
+          ],
+          "mapping_confidence": 0.92
+        },
+        {
+          "section_id": "Section 2",
+          "section_header": "Non-Current Assets breakdown",
+          "applicable_provisions": [
+            {
+              "provision_id": "SEBI-LODR-Sch-III-1B",
+              "provision_title": "Schedule III: Format of Balance Sheet \u2013 Non-Current Assets Disclosure",
+              "framework": "SEBI",
+              "relevance_score": 0.96,
+              "mapping_rationale": "SEBI LODR Schedule III mandates detailed disclosure of various types of non-current assets such as property, plant and equipment, intangible assets, capital work-in-progress, investments, and other non-current assets."
+            },
+            {
+              "provision_id": "SEBI-LODR-Reg-33(3)(d)",
+              "provision_title": "Regulation 33(3)(d): Disclosure of Assets and Liabilities",
+              "framework": "SEBI",
+              "relevance_score": 0.83,
+              "mapping_rationale": "Regulation 33 includes the requirement to report non-current assets in financial disclosures for listed companies."
+            }
+          ],
+          "mapping_confidence": 0.93
+        },
+        {
+          "section_id": "Section 3",
+          "section_header": "Liabilities classification",
+          "applicable_provisions": [
+            {
+              "provision_id": "SEBI-LODR-Sch-III-2",
+              "provision_title": "Schedule III: Format of Balance Sheet \u2013 Liabilities Disclosure",
+              "framework": "SEBI",
+              "relevance_score": 0.97,
+              "mapping_rationale": "Schedule III of SEBI LODR clearly details the classification and disclosure of liabilities into current liabilities and non-current liabilities, requiring sub-classifications such as borrowings, trade payables, and other financial/non-financial liabilities."
+            },
+            {
+              "provision_id": "SEBI-LODR-Reg-33(3)(d)",
+              "provision_title": "Regulation 33(3)(d): Disclosure of Assets and Liabilities",
+              "framework": "SEBI",
+              "relevance_score": 0.84,
+              "mapping_rationale": "Regulation 33 mandates reporting of classified liabilities in periodic disclosures by listed entities."
+            }
+          ],
+          "mapping_confidence": 0.94
+        },
+        {
+          "section_id": "Section 4",
+          "section_header": "Equity structure",
+          "applicable_provisions": [
+            {
+              "provision_id": "SEBI-LODR-Sch-III-3",
+              "provision_title": "Schedule III: Format of Balance Sheet \u2013 Equity Disclosure",
+              "framework": "SEBI",
+              "relevance_score": 0.98,
+              "mapping_rationale": "Schedule III requires detailed breakdown and disclosure of share capital, other equity, reserves, and retained earnings, in line with SEBI's requirements for transparency and comparability for listed entities."
+            },
+            {
+              "provision_id": "SEBI-LODR-Reg-42",
+              "provision_title": "Regulation 42: Record Date, Book Closure, and Corporate Actions",
+              "framework": "SEBI",
+              "relevance_score": 0.78,
+              "mapping_rationale": "Regulation 42 impacts the disclosure of equity structure due to reporting requirements for record dates and corporate actions such as dividend or rights issues which involve equity."
+            }
+          ],
+          "mapping_confidence": 0.96
+        }
+      ],
+      "total_mappings": 4,
+      "unmapped_sections": [],
+      "framework_coverage": 0.98
+    },
+    "metadata": {
+      "agent_name": "Regulatory Mapping Agent",
+      "timestamp": "2024-06-09T09:34:40Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-19T03:42:24.110085",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "selected_framework": "SEBI (Securities and Exchange Board of India) Listing Obligations and Disclosure Requirements (LODR) Regulations",
+      "mappings": [
+        {
+          "section_id": "Section 1",
+          "section_header": "Current Assets details",
+          "applicable_provisions": [
+            {
+              "provision_id": "SEBI-LODR-Sch-III-1A",
+              "provision_title": "Schedule III: Format of Balance Sheet \u2013 Current Assets Disclosure",
+              "framework": "SEBI",
+              "relevance_score": 0.95,
+              "mapping_rationale": "SEBI LODR Schedule III prescribes the disclosure of the nature and amounts of current assets, including inventories, trade receivables, cash and cash equivalents, and other current assets. The regulation specifies detailed sub-classifications and mandates their presentation in the financial statements."
+            },
+            {
+              "provision_id": "SEBI-LODR-Reg-33(3)(d)",
+              "provision_title": "Regulation 33(3)(d): Disclosure of Assets and Liabilities",
+              "framework": "SEBI",
+              "relevance_score": 0.85,
+              "mapping_rationale": "Regulation 33 requires listed companies to disclose details of assets and liabilities, including current assets, as part of quarterly and annual financial results."
+            }
+          ],
+          "mapping_confidence": 0.92
+        },
+        {
+          "section_id": "Section 2",
+          "section_header": "Non-Current Assets breakdown",
+          "applicable_provisions": [
+            {
+              "provision_id": "SEBI-LODR-Sch-III-1B",
+              "provision_title": "Schedule III: Format of Balance Sheet \u2013 Non-Current Assets Disclosure",
+              "framework": "SEBI",
+              "relevance_score": 0.96,
+              "mapping_rationale": "SEBI LODR Schedule III mandates detailed disclosure of various types of non-current assets such as property, plant and equipment, intangible assets, capital work-in-progress, investments, and other non-current assets."
+            },
+            {
+              "provision_id": "SEBI-LODR-Reg-33(3)(d)",
+              "provision_title": "Regulation 33(3)(d): Disclosure of Assets and Liabilities",
+              "framework": "SEBI",
+              "relevance_score": 0.83,
+              "mapping_rationale": "Regulation 33 includes the requirement to report non-current assets in financial disclosures for listed companies."
+            }
+          ],
+          "mapping_confidence": 0.93
+        },
+        {
+          "section_id": "Section 3",
+          "section_header": "Liabilities classification",
+          "applicable_provisions": [
+            {
+              "provision_id": "SEBI-LODR-Sch-III-2",
+              "provision_title": "Schedule III: Format of Balance Sheet \u2013 Liabilities Disclosure",
+              "framework": "SEBI",
+              "relevance_score": 0.97,
+              "mapping_rationale": "Schedule III of SEBI LODR clearly details the classification and disclosure of liabilities into current liabilities and non-current liabilities, requiring sub-classifications such as borrowings, trade payables, and other financial/non-financial liabilities."
+            },
+            {
+              "provision_id": "SEBI-LODR-Reg-33(3)(d)",
+              "provision_title": "Regulation 33(3)(d): Disclosure of Assets and Liabilities",
+              "framework": "SEBI",
+              "relevance_score": 0.84,
+              "mapping_rationale": "Regulation 33 mandates reporting of classified liabilities in periodic disclosures by listed entities."
+            }
+          ],
+          "mapping_confidence": 0.94
+        },
+        {
+          "section_id": "Section 4",
+          "section_header": "Equity structure",
+          "applicable_provisions": [
+            {
+              "provision_id": "SEBI-LODR-Sch-III-3",
+              "provision_title": "Schedule III: Format of Balance Sheet \u2013 Equity Disclosure",
+              "framework": "SEBI",
+              "relevance_score": 0.98,
+              "mapping_rationale": "Schedule III requires detailed breakdown and disclosure of share capital, other equity, reserves, and retained earnings, in line with SEBI's requirements for transparency and comparability for listed entities."
+            },
+            {
+              "provision_id": "SEBI-LODR-Reg-42",
+              "provision_title": "Regulation 42: Record Date, Book Closure, and Corporate Actions",
+              "framework": "SEBI",
+              "relevance_score": 0.78,
+              "mapping_rationale": "Regulation 42 impacts the disclosure of equity structure due to reporting requirements for record dates and corporate actions such as dividend or rights issues which involve equity."
+            }
+          ],
+          "mapping_confidence": 0.96
+        }
+      ],
+      "total_mappings": 4,
+      "unmapped_sections": [],
+      "framework_coverage": 0.98
+    },
+    "metadata": {
+      "agent_name": "Regulatory Mapping Agent",
+      "timestamp": "2024-06-09T09:34:40Z"
+    }
+  },
+  "test_passed": true
+}

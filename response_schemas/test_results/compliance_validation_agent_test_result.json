@@ -1,0 +1,59 @@
+{
+  "agent_name": "Compliance Validation Agent",
+  "agent_id": "696da762e1e4c42b224b0098",
+  "test_message": "Validate compliance for this mapped content: Balance Sheet disclosure against SEBI requirement for quarterly financial statements. Check if all mandatory line items are present and properly classified according to Schedule III of Companies Act.",
+  "expected_purpose": "validation",
+  "timestamp": "2026-01-19T03:42:42.475680",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "overall_compliance_status": "partially-compliant",
+      "compliance_score": "0.81",
+      "validation_results": [
+        {
+          "section_id": "BalanceSheetDisclosure-QFS-SEBI",
+          "section_header": "Balance Sheet Disclosure in Quarterly Financial Statements",
+          "provision_id": "SEBI-LODR-Reg33(3)",
+          "provision_title": "Preparation and Submission of Financial Results",
+          "compliance_status": "partially-compliant",
+          "finding": "The mapped content references the preparation and presentation of financial statements as per Indian Accounting Standards and emphasizes the classification of assets, liabilities, and equity in line with regulatory requirements. However, there is no explicit confirmation or evidence of inclusion of all mandatory line items as per Schedule III of the Companies Act, 2013, nor is there a detailed mapping to the specific SEBI LODR Schedule III format for quarterly disclosures.",
+          "citations": [
+            {
+              "regulation_reference": "SEBI (LODR) Regulations, 2015 - Regulation 33(3)(f)",
+              "requirement_text": "The listed entity shall ensure that, for the purpose of quarterly/annual financial results, the statement of assets and liabilities shall be prepared in the format specified in Schedule III to the Companies Act, 2013, and shall disclose all mandatory line items as per Schedule III.",
+              "document_text": "The framework outlines that the financial statements, including balance sheet, should be prepared and presented at least annually and are directed toward the common information needs of a wide range of users. Assets, liabilities, and equity are defined and required to be presented for financial position measurement.",
+              "match_status": "partially matches"
+            },
+            {
+              "regulation_reference": "Schedule III to Companies Act, 2013",
+              "requirement_text": "All companies are required to prepare the balance sheet in accordance with the format and disclosure requirements provided in Schedule III, including detailed line items and subclassifications.",
+              "document_text": "The framework provides broad definitions and mentions classification of assets, liabilities, and equity but does not specify the detailed line items or subdivision required by Schedule III.",
+              "match_status": "missing detailed mapping"
+            }
+          ],
+          "risk_level": "medium",
+          "recommendations": [
+            "Ensure that the quarterly balance sheet includes all mandatory line items specified in Division I/II of Schedule III to the Companies Act, 2013.",
+            "Explicitly map each balance sheet line item to the corresponding requirement in Schedule III, including breakdowns for current/non-current assets and liabilities, and equity components.",
+            "Review SEBI Circulars for any quarterly reporting modifications or additional line items required over and above Schedule III.",
+            "Provide a sample or extract of the actual quarterly balance sheet to validate presence and proper classification of each mandatory line item."
+          ]
+        }
+      ],
+      "total_validations": 1,
+      "compliant_count": 0,
+      "non_compliant_count": 0,
+      "ambiguous_count": 1,
+      "critical_issues": [
+        "Lack of explicit evidence that all Schedule III mandatory line items are present and properly classified in the quarterly balance sheet disclosure."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Compliance Validation Agent",
+      "timestamp": "2024-06-19T14:32:10Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"overall_compliance_status\": \"partially-compliant\",\n    \"compliance_score\": \"0.81\",\n    \"validation_results\": [\n      {\n        \"section_id\": \"BalanceSheetDisclosure-QFS-SEBI\",\n        \"section_header\": \"Balance Sheet Disclosure in Quarterly Financial Statements\",\n        \"provision_id\": \"SEBI-LODR-Reg33(3)\",\n        \"provision_title\": \"Preparation and Submission of Financial Results\",\n        \"compliance_status\": \"partially-compliant\",\n        \"finding\": \"The mapped content references the preparation and presentation of financial statements as per Indian Accounting Standards and emphasizes the classification of assets, liabilities, and equity in line with regulatory requirements. However, there is no explicit confirmation or evidence of inclusion of all mandatory line items as per Schedule III of the Companies Act, 2013, nor is there a detailed mapping to the specific SEBI LODR Schedule III format for quarterly disclosures.\",\n        \"citations\": [\n          {\n            \"regulation_reference\": \"SEBI (LODR) Regulations, 2015 - Regulation 33(3)(f)\",\n            \"requirement_text\": \"The listed entity shall ensure that, for the purpose of quarterly/annual financial results, the statement of assets and liabilities shall be prepared in the format specified in Schedule III to the Companies Act, 2013, and shall disclose all mandatory line items as per Schedule III.\",\n            \"document_text\": \"The framework outlines that the financial statements, including balance sheet, should be prepared and presented at least annually and are directed toward the common information needs of a wide range of users. Assets, liabilities, and equity are defined and required to be presented for financial position measurement.\",\n            \"match_status\": \"partially matches\"\n          },\n          {\n            \"regulation_reference\": \"Schedule III to Companies Act, 2013\",\n            \"requirement_text\": \"All companies are required to prepare the balance sheet in accordance with the format and disclosure requirements provided in Schedule III, including detailed line items and subclassifications.\",\n            \"document_text\": \"The framework provides broad definitions and mentions classification of assets, liabilities, and equity but does not specify the detailed line items or subdivision required by Schedule III.\",\n            \"match_status\": \"missing detailed mapping\"\n          }\n        ],\n        \"risk_level\": \"medium\",\n        \"recommendations\": [\n          \"Ensure that the quarterly balance sheet includes all mandatory line items specified in Division I/II of Schedule III to the Companies Act, 2013.\",\n          \"Explicitly map each balance sheet line item to the corresponding requirement in Schedule III, including breakdowns for current/non-current assets and liabilities, and equity components.\",\n          \"Review SEBI Circulars for any quarterly reporting modifications or additional line items required over and above Schedule III.\",\n          \"Provide a sample or extract of the actual quarterly balance sheet to validate presence and proper classification of each mandatory line item.\"\n        ]\n      }\n    ],\n    \"total_validations\": 1,\n    \"compliant_count\": 0,\n    \"non_compliant_count\": 0,\n    \"ambiguous_count\": 1,\n    \"critical_issues\": [\n      \"Lack of explicit evidence that all Schedule III mandatory line items are present and properly classified in the quarterly balance sheet disclosure.\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Compliance Validation Agent\",\n    \"timestamp\": \"2024-06-19T14:32:10Z\"\n  }\n}"
+}

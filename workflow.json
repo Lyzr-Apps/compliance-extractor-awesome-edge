@@ -1,0 +1,149 @@
+{
+  "workflow_name": "Regulatory Compliance Validation Engine",
+  "workflow_type": "manager-subagent-plus-independent",
+  "created_at": "2026-01-19T00:00:00Z",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Document Upload",
+      "nodeCategory": "input",
+      "position": { "x": 100, "y": 300 }
+    },
+    {
+      "id": "compliance_manager",
+      "type": "Agent",
+      "label": "Compliance Engine Manager",
+      "nodeCategory": "agent",
+      "agent_id": "696da782c3a33af8ef060fb7",
+      "agent_type": "manager",
+      "position": { "x": 350, "y": 300 }
+    },
+    {
+      "id": "document_intelligence",
+      "type": "Agent",
+      "label": "Document Intelligence Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696da72ae1e4c42b224b0093",
+      "agent_type": "sub-agent",
+      "position": { "x": 350, "y": 500 }
+    },
+    {
+      "id": "regulatory_mapping",
+      "type": "Agent",
+      "label": "Regulatory Mapping Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696da748e1e4c42b224b0097",
+      "agent_type": "sub-agent",
+      "position": { "x": 550, "y": 500 }
+    },
+    {
+      "id": "compliance_validation",
+      "type": "Agent",
+      "label": "Compliance Validation Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696da762e1e4c42b224b0098",
+      "agent_type": "sub-agent",
+      "position": { "x": 750, "y": 500 }
+    },
+    {
+      "id": "review_finalization",
+      "type": "Agent",
+      "label": "Review Finalization Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696da7a1e1e4c42b224b00a0",
+      "agent_type": "independent",
+      "position": { "x": 600, "y": 300 }
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Compliance Report",
+      "nodeCategory": "end",
+      "position": { "x": 850, "y": 300 }
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "compliance_manager" },
+    { "source": "compliance_manager", "target": "document_intelligence" },
+    { "source": "compliance_manager", "target": "regulatory_mapping" },
+    { "source": "compliance_manager", "target": "compliance_validation" },
+    { "source": "compliance_manager", "target": "review_finalization" },
+    { "source": "document_intelligence", "target": "output_node" },
+    { "source": "regulatory_mapping", "target": "output_node" },
+    { "source": "compliance_validation", "target": "output_node" },
+    { "source": "review_finalization", "target": "output_node" }
+  ],
+  "agents": {
+    "696da72ae1e4c42b224b0093": {
+      "name": "Document Intelligence Agent",
+      "type": "sub-agent",
+      "description": "Extracts text, tables, hyperlinks, embedded data, and financial figures from scanned/digital documents",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.1,
+      "top_p": 1,
+      "response_schema": "response_schemas/document_intelligence_agent_response.json"
+    },
+    "696da748e1e4c42b224b0097": {
+      "name": "Regulatory Mapping Agent",
+      "type": "sub-agent",
+      "description": "Maps extracted document sections against selected regulatory framework provisions",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "rag_id": "696da737e976816567ccc7f8",
+      "response_schema": "response_schemas/regulatory_mapping_agent_response.json"
+    },
+    "696da762e1e4c42b224b0098": {
+      "name": "Compliance Validation Agent",
+      "type": "sub-agent",
+      "description": "Analyzes mapped content against each provision to determine compliance status",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "rag_id": "696da737e976816567ccc7f8",
+      "response_schema": "response_schemas/compliance_validation_agent_response.json"
+    },
+    "696da782c3a33af8ef060fb7": {
+      "name": "Compliance Engine Manager",
+      "type": "manager",
+      "description": "Coordinates document processing, regulatory mapping, and compliance validation workflow",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "managed_agents": [
+        "696da72ae1e4c42b224b0093",
+        "696da748e1e4c42b224b0097",
+        "696da762e1e4c42b224b0098"
+      ],
+      "response_schema": "response_schemas/compliance_engine_manager_response.json"
+    },
+    "696da7a1e1e4c42b224b00a0": {
+      "name": "Review Finalization Agent",
+      "type": "independent",
+      "description": "Processes human reviewer decisions on flagged items; generates official compliance certificate",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.1,
+      "top_p": 1,
+      "response_schema": "response_schemas/review_finalization_agent_response.json"
+    }
+  },
+  "knowledge_bases": {
+    "696da737e976816567ccc7f8": {
+      "name": "Regulatory Frameworks Knowledge Base",
+      "rag_name": "regulatoryframeworksknowledgebaseru1x",
+      "description": "Contains IAS, SEBI, RBI, ESG standards and other regulatory framework provisions",
+      "connected_agents": [
+        "696da748e1e4c42b224b0097",
+        "696da762e1e4c42b224b0098"
+      ]
+    }
+  }
+}

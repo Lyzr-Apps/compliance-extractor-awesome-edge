@@ -1,0 +1,86 @@
+{
+  "workflow_created": true,
+  "agents": [
+    {
+      "name": "Document Intelligence Agent",
+      "agent_id": "696da72ae1e4c42b224b0093",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.1,
+      "top_p": 1,
+      "has_knowledge_base": false,
+      "response_schema_saved": true
+    },
+    {
+      "name": "Regulatory Mapping Agent",
+      "agent_id": "696da748e1e4c42b224b0097",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "rag_id": "696da737e976816567ccc7f8",
+      "rag_name": "regulatoryframeworksknowledgebaseru1x",
+      "response_schema_saved": true
+    },
+    {
+      "name": "Compliance Validation Agent",
+      "agent_id": "696da762e1e4c42b224b0098",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "rag_id": "696da737e976816567ccc7f8",
+      "rag_name": "regulatoryframeworksknowledgebaseru1x",
+      "response_schema_saved": true
+    },
+    {
+      "name": "Compliance Engine Manager",
+      "agent_id": "696da782c3a33af8ef060fb7",
+      "type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "has_knowledge_base": false,
+      "managed_agents": [
+        "696da72ae1e4c42b224b0093",
+        "696da748e1e4c42b224b0097",
+        "696da762e1e4c42b224b0098"
+      ],
+      "response_schema_saved": true
+    },
+    {
+      "name": "Review Finalization Agent",
+      "agent_id": "696da7a1e1e4c42b224b00a0",
+      "type": "independent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.1,
+      "top_p": 1,
+      "has_knowledge_base": false,
+      "response_schema_saved": true
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "name": "Regulatory Frameworks Knowledge Base",
+      "rag_id": "696da737e976816567ccc7f8",
+      "rag_name": "regulatoryframeworksknowledgebaseru1x",
+      "description": "Contains IAS, SEBI, RBI, ESG standards and other regulatory framework provisions",
+      "connected_agents": [
+        "696da748e1e4c42b224b0097",
+        "696da762e1e4c42b224b0098"
+      ]
+    }
+  ],
+  "total_agents": 5,
+  "manager_agents": 1,
+  "sub_agents": 3,
+  "independent_agents": 1,
+  "workflow_type": "manager-subagent-plus-independent"
+}

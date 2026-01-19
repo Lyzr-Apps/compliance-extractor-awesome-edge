@@ -1,0 +1,488 @@
+{
+  "agent_name": "Document Intelligence Agent",
+  "agent_id": "696da72ae1e4c42b224b0093",
+  "agent_purpose": "parser",
+  "description": "Extracts and structures document content including text, tables, hyperlinks, and financial data with metadata tagging",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "document_metadata": {
+        "filename": "string",
+        "pages": "number",
+        "document_type": "string",
+        "processing_timestamp": "string"
+      },
+      "extracted_sections": [
+        {
+          "section_id": "string",
+          "header": "string",
+          "content": "string",
+          "tables": [
+            "any"
+          ],
+          "hyperlinks": [
+            "any"
+          ],
+          "financial_figures": [
+            "any"
+          ],
+          "metadata_tags": [
+            "string"
+          ]
+        }
+      ],
+      "total_sections": "number",
+      "extraction_confidence": "number"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "document_metadata": {
+        "filename": "Balance_Sheet_March_31_2024.txt",
+        "pages": 1,
+        "document_type": "Financial Statement - Balance Sheet",
+        "processing_timestamp": "2024-06-13T12:00:00Z"
+      },
+      "extracted_sections": [
+        {
+          "section_id": "sec-1",
+          "header": "Balance Sheet as of March 31, 2024",
+          "content": "This balance sheet summarizes the assets, liabilities, and equity as of March 31, 2024.",
+          "tables": [],
+          "hyperlinks": [],
+          "financial_figures": [],
+          "metadata_tags": [
+            "balance_sheet",
+            "financial_statement",
+            "2024",
+            "summary"
+          ]
+        },
+        {
+          "section_id": "sec-2",
+          "header": "Assets",
+          "content": "Current Assets include Cash and Accounts Receivable. Non-Current Assets include Property Plant Equipment.",
+          "tables": [
+            {
+              "table_id": "tbl-1",
+              "data": [
+                [
+                  "Assets",
+                  "Amount",
+                  "Currency"
+                ],
+                [
+                  "Current Assets",
+                  "",
+                  ""
+                ],
+                [
+                  "Cash",
+                  500000,
+                  "USD"
+                ],
+                [
+                  "Accounts Receivable",
+                  250000,
+                  "USD"
+                ],
+                [
+                  "Non-Current Assets",
+                  "",
+                  ""
+                ],
+                [
+                  "Property Plant Equipment",
+                  1500000,
+                  "USD"
+                ],
+                [
+                  "Total Assets",
+                  2250000,
+                  "USD"
+                ]
+              ]
+            }
+          ],
+          "hyperlinks": [],
+          "financial_figures": [
+            {
+              "label": "Cash",
+              "value": 500000,
+              "currency": "USD"
+            },
+            {
+              "label": "Accounts Receivable",
+              "value": 250000,
+              "currency": "USD"
+            },
+            {
+              "label": "Property Plant Equipment",
+              "value": 1500000,
+              "currency": "USD"
+            },
+            {
+              "label": "Total Assets",
+              "value": 2250000,
+              "currency": "USD"
+            }
+          ],
+          "metadata_tags": [
+            "assets",
+            "current_assets",
+            "non_current_assets",
+            "2024"
+          ]
+        },
+        {
+          "section_id": "sec-3",
+          "header": "Liabilities",
+          "content": "Current Liabilities include Accounts Payable. Non-Current Liabilities include Long-term Debt.",
+          "tables": [
+            {
+              "table_id": "tbl-2",
+              "data": [
+                [
+                  "Liabilities",
+                  "Amount",
+                  "Currency"
+                ],
+                [
+                  "Current Liabilities",
+                  "",
+                  ""
+                ],
+                [
+                  "Accounts Payable",
+                  150000,
+                  "USD"
+                ],
+                [
+                  "Non-Current Liabilities",
+                  "",
+                  ""
+                ],
+                [
+                  "Long-term Debt",
+                  800000,
+                  "USD"
+                ]
+              ]
+            }
+          ],
+          "hyperlinks": [],
+          "financial_figures": [
+            {
+              "label": "Accounts Payable",
+              "value": 150000,
+              "currency": "USD"
+            },
+            {
+              "label": "Long-term Debt",
+              "value": 800000,
+              "currency": "USD"
+            }
+          ],
+          "metadata_tags": [
+            "liabilities",
+            "current_liabilities",
+            "non_current_liabilities",
+            "2024"
+          ]
+        },
+        {
+          "section_id": "sec-4",
+          "header": "Equity",
+          "content": "Equity includes Share Capital and Retained Earnings.",
+          "tables": [
+            {
+              "table_id": "tbl-3",
+              "data": [
+                [
+                  "Equity",
+                  "Amount",
+                  "Currency"
+                ],
+                [
+                  "Share Capital",
+                  1000000,
+                  "USD"
+                ],
+                [
+                  "Retained Earnings",
+                  300000,
+                  "USD"
+                ],
+                [
+                  "Total Liabilities and Equity",
+                  2250000,
+                  "USD"
+                ]
+              ]
+            }
+          ],
+          "hyperlinks": [],
+          "financial_figures": [
+            {
+              "label": "Share Capital",
+              "value": 1000000,
+              "currency": "USD"
+            },
+            {
+              "label": "Retained Earnings",
+              "value": 300000,
+              "currency": "USD"
+            },
+            {
+              "label": "Total Liabilities and Equity",
+              "value": 2250000,
+              "currency": "USD"
+            }
+          ],
+          "metadata_tags": [
+            "equity",
+            "share_capital",
+            "retained_earnings",
+            "2024"
+          ]
+        }
+      ],
+      "total_sections": 4,
+      "extraction_confidence": 0.99
+    },
+    "metadata": {
+      "agent_name": "Document Intelligence Agent",
+      "timestamp": "2024-06-13T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-19T03:42:07.251507",
+  "test_message_used": "Parse this sample text for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "document_metadata": {
+        "filename": "Balance_Sheet_March_31_2024.txt",
+        "pages": 1,
+        "document_type": "Financial Statement - Balance Sheet",
+        "processing_timestamp": "2024-06-13T12:00:00Z"
+      },
+      "extracted_sections": [
+        {
+          "section_id": "sec-1",
+          "header": "Balance Sheet as of March 31, 2024",
+          "content": "This balance sheet summarizes the assets, liabilities, and equity as of March 31, 2024.",
+          "tables": [],
+          "hyperlinks": [],
+          "financial_figures": [],
+          "metadata_tags": [
+            "balance_sheet",
+            "financial_statement",
+            "2024",
+            "summary"
+          ]
+        },
+        {
+          "section_id": "sec-2",
+          "header": "Assets",
+          "content": "Current Assets include Cash and Accounts Receivable. Non-Current Assets include Property Plant Equipment.",
+          "tables": [
+            {
+              "table_id": "tbl-1",
+              "data": [
+                [
+                  "Assets",
+                  "Amount",
+                  "Currency"
+                ],
+                [
+                  "Current Assets",
+                  "",
+                  ""
+                ],
+                [
+                  "Cash",
+                  500000,
+                  "USD"
+                ],
+                [
+                  "Accounts Receivable",
+                  250000,
+                  "USD"
+                ],
+                [
+                  "Non-Current Assets",
+                  "",
+                  ""
+                ],
+                [
+                  "Property Plant Equipment",
+                  1500000,
+                  "USD"
+                ],
+                [
+                  "Total Assets",
+                  2250000,
+                  "USD"
+                ]
+              ]
+            }
+          ],
+          "hyperlinks": [],
+          "financial_figures": [
+            {
+              "label": "Cash",
+              "value": 500000,
+              "currency": "USD"
+            },
+            {
+              "label": "Accounts Receivable",
+              "value": 250000,
+              "currency": "USD"
+            },
+            {
+              "label": "Property Plant Equipment",
+              "value": 1500000,
+              "currency": "USD"
+            },
+            {
+              "label": "Total Assets",
+              "value": 2250000,
+              "currency": "USD"
+            }
+          ],
+          "metadata_tags": [
+            "assets",
+            "current_assets",
+            "non_current_assets",
+            "2024"
+          ]
+        },
+        {
+          "section_id": "sec-3",
+          "header": "Liabilities",
+          "content": "Current Liabilities include Accounts Payable. Non-Current Liabilities include Long-term Debt.",
+          "tables": [
+            {
+              "table_id": "tbl-2",
+              "data": [
+                [
+                  "Liabilities",
+                  "Amount",
+                  "Currency"
+                ],
+                [
+                  "Current Liabilities",
+                  "",
+                  ""
+                ],
+                [
+                  "Accounts Payable",
+                  150000,
+                  "USD"
+                ],
+                [
+                  "Non-Current Liabilities",
+                  "",
+                  ""
+                ],
+                [
+                  "Long-term Debt",
+                  800000,
+                  "USD"
+                ]
+              ]
+            }
+          ],
+          "hyperlinks": [],
+          "financial_figures": [
+            {
+              "label": "Accounts Payable",
+              "value": 150000,
+              "currency": "USD"
+            },
+            {
+              "label": "Long-term Debt",
+              "value": 800000,
+              "currency": "USD"
+            }
+          ],
+          "metadata_tags": [
+            "liabilities",
+            "current_liabilities",
+            "non_current_liabilities",
+            "2024"
+          ]
+        },
+        {
+          "section_id": "sec-4",
+          "header": "Equity",
+          "content": "Equity includes Share Capital and Retained Earnings.",
+          "tables": [
+            {
+              "table_id": "tbl-3",
+              "data": [
+                [
+                  "Equity",
+                  "Amount",
+                  "Currency"
+                ],
+                [
+                  "Share Capital",
+                  1000000,
+                  "USD"
+                ],
+                [
+                  "Retained Earnings",
+                  300000,
+                  "USD"
+                ],
+                [
+                  "Total Liabilities and Equity",
+                  2250000,
+                  "USD"
+                ]
+              ]
+            }
+          ],
+          "hyperlinks": [],
+          "financial_figures": [
+            {
+              "label": "Share Capital",
+              "value": 1000000,
+              "currency": "USD"
+            },
+            {
+              "label": "Retained Earnings",
+              "value": 300000,
+              "currency": "USD"
+            },
+            {
+              "label": "Total Liabilities and Equity",
+              "value": 2250000,
+              "currency": "USD"
+            }
+          ],
+          "metadata_tags": [
+            "equity",
+            "share_capital",
+            "retained_earnings",
+            "2024"
+          ]
+        }
+      ],
+      "total_sections": 4,
+      "extraction_confidence": 0.99
+    },
+    "metadata": {
+      "agent_name": "Document Intelligence Agent",
+      "timestamp": "2024-06-13T12:00:00Z"
+    }
+  },
+  "test_passed": true
+}

@@ -1,0 +1,123 @@
+{
+  "agent_name": "Compliance Engine Manager",
+  "agent_id": "696da782c3a33af8ef060fb7",
+  "test_message": "Analyze this quarterly financial statement for SEBI compliance: Balance Sheet showing Assets of 2250000 with Cash, Receivables, PPE; Liabilities of 950000 with Payables and Long-term Debt; Equity of 1300000. Check all disclosure requirements.",
+  "expected_purpose": "assistant",
+  "timestamp": "2026-01-19T03:44:49.224217",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "report_id": "SEBI_QFS_BAL_20240620_001",
+      "document_name": "Quarterly Financial Statement - Balance Sheet Analysis",
+      "framework_used": "SEBI (Securities and Exchange Board of India): LODR, Schedule III (as amended), and SEBI Quarterly Disclosure Circulars",
+      "overall_compliance_status": "partially-compliant",
+      "compliance_score": 0.83,
+      "executive_summary": "The quarterly balance sheet demonstrates partial alignment with SEBI's disclosure requirements. Key line items (Assets, Liabilities, Equity) are enumerated with main sub-categories identified. However, the absence of sub-classification by current/non-current, omission of disaggregated figures for major balance sheet items and the lack of explanatory notes and comparative figures for all periods leave the statement at risk for significant compliance gaps. Mandatory reconciliations, granular line-item disclosures, and comprehensive notes remain unaddressed and must be provided for full compliance.",
+      "section_analysis": [
+        {
+          "section_id": "BS-001",
+          "section_header": "Assets",
+          "extracted_content_summary": "Total Assets of 2,250,000, composed of Cash, Receivables, and PPE (Property, Plant & Equipment). Totals provided, but no breakdown by current/non-current or amounts per sub-category.",
+          "mapped_provisions": [
+            "SEBI-LODR-Schedule-III-33(3)(a)",
+            "SEBI-LODR-Circular-CIR/CFD/FAC/62/2016",
+            "SEBI-LODR-Schedule-III-Part-I-1",
+            "SEBI-LODR-Reg-52(4)"
+          ],
+          "compliance_status": "partially-compliant",
+          "findings": "The section lists required asset classes but omits detail by current/non-current, lacks sub-category amounts, and provides no comparative or explanatory notes as mandated by SEBI for quarterly disclosures.",
+          "risk_level": "medium"
+        },
+        {
+          "section_id": "BS-002",
+          "section_header": "Liabilities",
+          "extracted_content_summary": "Total Liabilities of 950,000, including Payables and Long-term Debt. No granular breakdown or notes provided.",
+          "mapped_provisions": [
+            "SEBI-LODR-Schedule-III-33(3)(a)",
+            "SEBI-LODR-Circular-CIR/CFD/FAC/62/2016",
+            "SEBI-LODR-Schedule-III-Part-I-1(j)",
+            "SEBI-LODR-Reg-52(4)"
+          ],
+          "compliance_status": "partially-compliant",
+          "findings": "Liabilities are grouped and totalled, but the lack of sub-classification (current/non-current, payables, borrowings, provisions) and missing explanatory notes increase risk. Comparative figures are not reported.",
+          "risk_level": "medium"
+        },
+        {
+          "section_id": "BS-003",
+          "section_header": "Equity",
+          "extracted_content_summary": "Total Equity of 1,300,000, with no detail on share capital, reserves, or reconciliation schedules.",
+          "mapped_provisions": [
+            "SEBI-LODR-Schedule-III-33(3)(a)",
+            "SEBI-LODR-Circular-CIR/CFD/FAC/62/2016",
+            "SEBI-LODR-Schedule-III-Part-I-1(c,d)",
+            "SEBI-LODR-Reg-52(4)"
+          ],
+          "compliance_status": "partially-compliant",
+          "findings": "Equity is reported in total. Disclosures required for share capital, movement/reconciliation of equity, and other reserves are missing, increasing compliance risk.",
+          "risk_level": "medium"
+        },
+        {
+          "section_id": "CROSS-01",
+          "section_header": "Cross-cutting Disclosures (Reconciliations, Notes, Comparatives)",
+          "extracted_content_summary": "No evidence of requisite notes, reconciliation schedules (especially for PPE/equity), or comparative figures.",
+          "mapped_provisions": [
+            "SEBI-LODR-Reg-33",
+            "SEBI-LODR-Schedule-III",
+            "SEBI Circular CIR/CFD/FAC/62/2016"
+          ],
+          "compliance_status": "non-compliant",
+          "findings": "Failure to disclose explanatory notes, reconciliation statements for major balance sheet items, and comparative figures for the previous period. These are critical for regulatory compliance.",
+          "risk_level": "high"
+        }
+      ],
+      "critical_issues": [
+        "Omission of sub-categorization and current/non-current classification across all major line items.",
+        "Absence of comparative figures for previous periods.",
+        "Failure to provide explanatory notes and reconciliation schedules for PPE and equity.",
+        "No confirmation or evidence of required detailed disclosures for material items."
+      ],
+      "recommendations": [
+        "Separate all asset, liability, and equity categories into current/non-current, with amounts for each line item.",
+        "Include full breakdown and sub-classes for Cash, Receivables, PPE, Payables, and Debt.",
+        "Provide notes to accounts and reconcile changes in PPE and equity.",
+        "Ensure comparative figures for at least the previous reporting period are included for all items.",
+        "Prioritize implementation of SEBI's prescribed tabular formats for quarterly disclosures."
+      ],
+      "flagged_items_for_review": [
+        {
+          "item_id": "FI-001",
+          "description": "Sub-classification of Assets, Liabilities, and Equity",
+          "reason": "Current reporting does not specify which items are current/non-current or present detailed subclass aggregate values (e.g., amount for each of Cash, Receivables, PPE, Payables)."
+        },
+        {
+          "item_id": "FI-002",
+          "description": "Absence of Comparative Figures and Notes",
+          "reason": "Neither previous period figures nor explanatory notes are included for any balance sheet category. This is a mandatory SEBI requirement."
+        },
+        {
+          "item_id": "FI-003",
+          "description": "Reconciliation Statements Missing",
+          "reason": "No schedules showing movement in PPE/equity accounts from opening to closing balances, as required by SEBI."
+        }
+      ],
+      "next_steps": [
+        "Prepare and present sub-classified balance sheet as per SEBI Schedule III format.",
+        "Develop and include reconciliation statements and explanatory notes for all material balance sheet categories.",
+        "Insert prior period comparatives for all line items.",
+        "Conduct a gap review after documentation changes to confirm alignment with SEBI quarterly compliance checkpoints."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Compliance Engine Manager",
+      "timestamp": "2024-06-20T11:26:00Z",
+      "sub_agents_consulted": [
+        "Document Intelligence Agent",
+        "Regulatory Mapping Agent",
+        "Compliance Validation Agent"
+      ]
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"report_id\": \"SEBI_QFS_BAL_20240620_001\",\n    \"document_name\": \"Quarterly Financial Statement - Balance Sheet Analysis\",\n    \"framework_used\": \"SEBI (Securities and Exchange Board of India): LODR, Schedule III (as amended), and SEBI Quarterly Disclosure Circulars\",\n    \"overall_compliance_status\": \"partially-compliant\",\n    \"compliance_score\": 0.83,\n    \"executive_summary\": \"The quarterly balance sheet demonstrates partial alignment with SEBI's disclosure requirements. Key line items (Assets, Liabilities, Equity) are enumerated with main sub-categories identified. However, the absence of sub-classification by current/non-current, omission of disaggregated figures for major balance sheet items and the lack of explanatory notes and comparative figures for all periods leave the statement at risk for significant compliance gaps. Mandatory reconciliations, granular line-item disclosures, and comprehensive notes remain unaddressed and must be provided for full compliance.\",\n    \"section_analysis\": [\n      {\n        \"section_id\": \"BS-001\",\n        \"section_header\": \"Assets\",\n        \"extracted_content_summary\": \"Total Assets of 2,250,000, composed of Cash, Receivables, and PPE (Property, Plant & Equipment). Totals provided, but no breakdown by current/non-current or amounts per sub-category.\",\n        \"mapped_provisions\": [\n          \"SEBI-LODR-Schedule-III-33(3)(a)\",\n          \"SEBI-LODR-Circular-CIR/CFD/FAC/62/2016\",\n          \"SEBI-LODR-Schedule-III-Part-I-1\",\n          \"SEBI-LODR-Reg-52(4)\"\n        ],\n        \"compliance_status\": \"partially-compliant\",\n        \"findings\": \"The section lists required asset classes but omits detail by current/non-current, lacks sub-category amounts, and provides no comparative or explanatory notes as mandated by SEBI for quarterly disclosures.\",\n        \"risk_level\": \"medium\"\n      },\n      {\n        \"section_id\": \"BS-002\",\n        \"section_header\": \"Liabilities\",\n        \"extracted_content_summary\": \"Total Liabilities of 950,000, including Payables and Long-term Debt. No granular breakdown or notes provided.\",\n        \"mapped_provisions\": [\n          \"SEBI-LODR-Schedule-III-33(3)(a)\",\n          \"SEBI-LODR-Circular-CIR/CFD/FAC/62/2016\",\n          \"SEBI-LODR-Schedule-III-Part-I-1(j)\",\n          \"SEBI-LODR-Reg-52(4)\"\n        ],\n        \"compliance_status\": \"partially-compliant\",\n        \"findings\": \"Liabilities are grouped and totalled, but the lack of sub-classification (current/non-current, payables, borrowings, provisions) and missing explanatory notes increase risk. Comparative figures are not reported.\",\n        \"risk_level\": \"medium\"\n      },\n      {\n        \"section_id\": \"BS-003\",\n        \"section_header\": \"Equity\",\n        \"extracted_content_summary\": \"Total Equity of 1,300,000, with no detail on share capital, reserves, or reconciliation schedules.\",\n        \"mapped_provisions\": [\n          \"SEBI-LODR-Schedule-III-33(3)(a)\",\n          \"SEBI-LODR-Circular-CIR/CFD/FAC/62/2016\",\n          \"SEBI-LODR-Schedule-III-Part-I-1(c,d)\",\n          \"SEBI-LODR-Reg-52(4)\"\n        ],\n        \"compliance_status\": \"partially-compliant\",\n        \"findings\": \"Equity is reported in total. Disclosures required for share capital, movement/reconciliation of equity, and other reserves are missing, increasing compliance risk.\",\n        \"risk_level\": \"medium\"\n      },\n      {\n        \"section_id\": \"CROSS-01\",\n        \"section_header\": \"Cross-cutting Disclosures (Reconciliations, Notes, Comparatives)\",\n        \"extracted_content_summary\": \"No evidence of requisite notes, reconciliation schedules (especially for PPE/equity), or comparative figures.\",\n        \"mapped_provisions\": [\n          \"SEBI-LODR-Reg-33\",\n          \"SEBI-LODR-Schedule-III\",\n          \"SEBI Circular CIR/CFD/FAC/62/2016\"\n        ],\n        \"compliance_status\": \"non-compliant\",\n        \"findings\": \"Failure to disclose explanatory notes, reconciliation statements for major balance sheet items, and comparative figures for the previous period. These are critical for regulatory compliance.\",\n        \"risk_level\": \"high\"\n      }\n    ],\n    \"critical_issues\": [\n      \"Omission of sub-categorization and current/non-current classification across all major line items.\",\n      \"Absence of comparative figures for previous periods.\",\n      \"Failure to provide explanatory notes and reconciliation schedules for PPE and equity.\",\n      \"No confirmation or evidence of required detailed disclosures for material items.\"\n    ],\n    \"recommendations\": [\n      \"Separate all asset, liability, and equity categories into current/non-current, with amounts for each line item.\",\n      \"Include full breakdown and sub-classes for Cash, Receivables, PPE, Payables, and Debt.\",\n      \"Provide notes to accounts and reconcile changes in PPE and equity.\",\n      \"Ensure comparative figures for at least the previous reporting period are included for all items.\",\n      \"Prioritize implementation of SEBI's prescribed tabular formats for quarterly disclosures.\"\n    ],\n    \"flagged_items_for_review\": [\n      {\n        \"item_id\": \"FI-001\",\n        \"description\": \"Sub-classification of Assets, Liabilities, and Equity\",\n        \"reason\": \"Current reporting does not specify which items are current/non-current or present detailed subclass aggregate values (e.g., amount for each of Cash, Receivables, PPE, Payables).\"\n      },\n      {\n        \"item_id\": \"FI-002\",\n        \"description\": \"Absence of Comparative Figures and Notes\",\n        \"reason\": \"Neither previous period figures nor explanatory notes are included for any balance sheet category. This is a mandatory SEBI requirement.\"\n      },\n      {\n        \"item_id\": \"FI-003\",\n        \"description\": \"Reconciliation Statements Missing\",\n        \"reason\": \"No schedules showing movement in PPE/equity accounts from opening to closing balances, as required by SEBI.\"\n      }\n    ],\n    \"next_steps\": [\n      \"Prepare and present sub-classified balance sheet as per SEBI Schedule III format.\",\n      \"Develop and include reconciliation statements and explanatory notes for all material balance sheet categories.\",\n      \"Insert prior period comparatives for all line items.\",\n      \"Conduct a gap review after documentation changes to confirm alignment with SEBI quarterly compliance checkpoints.\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Compliance Engine Manager\",\n    \"timestamp\": \"2024-06-20T11:26:00Z\",\n    \"sub_agents_consulted\": [\n      \"Document Intelligence Agent\",\n      \"Regulatory Mapping Agent\",\n      \"Compliance Validation Agent\"\n    ]\n  }\n}"
+}
